@@ -1,0 +1,322 @@
+* {
+    box-sizing: border-box;
+}
+
+.josefin-sans-kath {
+    font-family: "Josefin Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 30px;
+    font-style: normal;
+}
+
+.rajdhani-medium {
+    font-family: "Rajdhani", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+}
+
+:root {
+    --bg: #010409;
+    --font: "Archivo", sans-serif;
+    --font-display: "Archivo Narrow", sans-serif;
+    --hotpink: #e94057;
+    --orange: #f27121;
+    --purple: #a248b4;
+    --gradient: linear-gradient(35deg, var(--orange), var(--hotpink));
+    --absolute: linear-gradient(35deg, var(--purple), var(--hotpink));
+}
+
+body {
+    background: #06090f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+    height: 100vh;
+    margin: 0;
+}
+
+header{
+    background-color: #0d1117;
+
+    height: 100px;
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    border-bottom: solid rgb(218, 218, 218) 1px;
+    box-shadow: 2px 0px 10px rgb(133, 133, 133);
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: center;
+    justify-content: center;
+}
+
+.timer{
+    font-family: "Rajdhani";
+    font-size: 37px;
+
+    width: 90px;
+    height: 50px;
+    color: rgb(218, 218, 218);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+
+
+
+
+.boxStyle {
+    width: 55%;
+    min-width: 500px;
+    height: auto;
+
+    margin-top: 100px;
+    padding: 50px 0;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: center;
+    justify-content: center;
+
+    position: absolute;
+    top: 120px;
+
+    box-sizing: border-box;
+}
+
+.cardStyle {
+    color: transparent;
+    font-size: 30px;
+
+    background-color: #090c14;
+    box-shadow: inset 0px 0px 10px 1px rgba(238, 238, 238, .1), 0px 1px 15px rgba(231, 231, 231, .1);
+    border: solid rgb(240, 226, 226) 1px;
+
+    width: 12.5%;
+    height: 100px;
+    flex-grow: 1;
+    flex-basis: 12.5%;
+    min-width: 100px;
+    min-height: 100px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 10px;
+
+    cursor: grab;
+}
+
+.cardStyle:hover {
+    box-shadow: inset 0px 0px 10px 4px rgba(238, 238, 238, .2), 0px 0px 10px 6px rgba(231, 231, 231, .2);
+    transition: .3s;
+}
+
+.cardStyle.discovered {
+    color: initial;
+
+    background-color: #0d1117;
+    box-shadow: inset 0px 0px 10px 4px rgba(180, 180, 180, 0.7), 0px 0px 10px 4px rgba(105, 105, 105, 0.7);
+
+    transform: rotateY(180deg);
+    transition: .3s;
+
+    cursor: auto;
+}
+
+.cardStyle::selection {
+    background: transparent;
+}
+
+@keyframes error {
+    10%,
+    90% {
+        transform: rotateY(180deg) translateX(-1px);
+        box-shadow: 0px 0px 15px 0px rgb(245, 52, 52);
+    }
+    20%,
+    80% {
+        transform: rotateY(180deg) translateX(2px);
+        box-shadow: 0px 0px 15px 2px rgb(245, 52, 52);
+    }
+    30%,
+    50%,
+    70% {
+        transform: rotateY(180deg) translateX(-4px);
+        box-shadow: 0px 0px 15px 4px rgb(245, 52, 52);
+    }
+    40%,
+    60% {
+        transform: rotateY(180deg) translateX(4px);
+        box-shadow: 0px 0px 15px 5px rgb(245, 52, 52);
+    }
+}
+
+@keyframes succesful {
+    from {
+        transform: rotateY(-180deg) scale3d(1, 1, 1);
+        opacity: 1;
+    }
+
+    25% {
+        transform: rotateY(-180deg) scale3d(1.1, 1.1, 1.1);
+        box-shadow: 0px 0px 7px 4px rgb(54, 202, 54);
+        opacity: 1;
+    }
+
+    to {
+        transform: rotateY(-180deg) scale3d(1, 1, 1);
+        box-shadow: 0px 0px 7px 0px rgb(54, 202, 54);
+        opacity: 0;
+    }
+}
+
+.cardStyle.discovered.succes {
+    animation: succesful 1s ease-in-out forwards;
+}
+
+.cardStyle.discovered.error {
+    animation: error 0.72s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+
+
+
+
+.resultBox{
+    width: 340px;
+    height: 250px;
+
+    position: absolute;
+    top: 265px;
+
+    background-color: #090c14;
+    box-shadow: inset 0px 0px 12px 2px rgba(238, 238, 238, .2), 0px 2px 16px rgba(231, 231, 231, .2);
+    border: solid rgb(240, 226, 226) 1px;
+    color: rgb(240, 226, 226);
+
+    display: none;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+
+.result{
+    font-family: "Rajdhani";
+    font-size: 37px;
+
+    width: 50%;
+    height: 50px;
+    color: rgb(218, 218, 218);
+    
+
+    margin-top: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+
+
+
+
+
+.buttonStyle1 {
+    font-family: "Josefin Sans", sans-serif;
+    font-size: 25px;
+    text-decoration: underline;
+
+    margin: 0px 15px;
+
+    width: 140px;
+    height: 50px;
+
+    background-color: #090c14;
+    box-shadow: inset 0px 0px 10px 1px rgba(238, 238, 238, .1), 0px 1px 15px rgba(231, 231, 231, .1);
+    border: none;
+    border-bottom: solid rgb(240, 226, 226) 1px;
+    color: rgb(240, 226, 226);
+}
+
+.buttonStyle1:hover {
+    transition: .4s;
+    box-shadow: inset 0px 0px 10px 2px rgba(238, 238, 238, .2), 0px 2px 15px rgba(231, 231, 231, .2);
+}
+
+.buttonStyle1.pressed {
+    box-shadow: inset 0px 0px 10px 5px rgba(238, 238, 238, .3), 0px 4px 14px rgba(231, 231, 231, .3);
+    transition: .1s;
+}
+
+.buttonStyle2 {
+    font-family: "Josefin Sans", sans-serif;
+    font-size: 25px;
+    text-decoration: underline;
+
+    margin: 0px 15px;
+
+    width: 140px;
+    height: 50px;
+
+    background-color: #090c14;
+    box-shadow: inset 0px 0px 10px 1px rgba(238, 238, 238, .1), 0px 1px 15px rgba(231, 231, 231, .1);
+    border: none;
+    border-bottom: solid rgb(240, 226, 226) 1px;
+    color: rgb(240, 226, 226);
+}
+
+.buttonStyle2:hover {
+    transition: .4s;
+    box-shadow: inset 0px 0px 10px 2px rgba(238, 238, 238, .2), 0px 2px 15px rgba(231, 231, 231, .2);
+}
+
+.buttonStyle2.pressed {
+    box-shadow: inset 0px 0px 10px 5px rgba(238, 238, 238, .3), 0px 4px 14px rgba(231, 231, 231, .3);
+    transition: .1s;
+}
+
+
+
+
+
+.buttonStyle3 {
+    font-family: "Josefin Sans", sans-serif;
+    font-size: 25px;
+    text-decoration: underline;
+
+    margin: 0px 15px;
+
+    width: 140px;
+    height: 50px;
+
+    background-color: #090c14;
+    box-shadow: inset 0px 0px 10px 1px rgba(238, 238, 238, .1), 0px 1px 15px rgba(231, 231, 231, .1);
+    border: none;
+    border-bottom: solid rgb(240, 226, 226) 1px;
+    color: rgb(240, 226, 226);
+}
+
+.buttonStyle3:hover {
+    transition: .4s;
+    box-shadow: inset 0px 0px 10px 2px rgba(238, 238, 238, .2), 0px 2px 15px rgba(231, 231, 231, .2);
+}
+
+.buttonStyle3.pressed {
+    box-shadow: inset 0px 0px 10px 5px rgba(238, 238, 238, .3), 0px 4px 14px rgba(231, 231, 231, .3);
+    transition: .1s;
+}
+
+

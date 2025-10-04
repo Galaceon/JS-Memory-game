@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="new.css">
+        <meta charset="UTF-8">
+    </head>
+
+
+    <body>
+        <header class="headerStyle" id="headerID">
+            <div class="timer"><span id="minutes">00</span>:<span id="seconds">00</span></div>
+            <button type="submit" class="buttonStyle1">START</button>
+            <div class="timer"><span id="level">01</span></div>
+            <button type="submit" class="buttonStyle2">RESTART</button>
+            <div class="timer" id="mov"> <span id="done">00</span> / <span id="max">03</span> </div>
+        </header>
+
+        <div class="boxStyle" id="table"></div>
+
+        <div class="resultBox" id="winGame">
+            <div class="result" id="result"><span>CONGRATS, U DID IT!!!</span></div>
+            <button type="submit" class="buttonStyle2" id="finishedGame">RESTART</button>
+        </div>
+        <div class="resultBox" id="lostGame">
+            <div class="result" id="result"><span>U FAILED, TRY AGAIN ;c</span></div>
+            <button type="submit" class="buttonStyle2" id="lostRestart">RESTART</button>
+        </div>
+        <div class="resultBox" id="nextGame">
+            <div class="result" id="result"><span>GOOD JOB, CONTINUE</span></div>
+            <button type="submit" class="buttonStyle3" id="nextLevel">NEXT</button>
+        </div>
+        
+
+        <audio src="sounds/yugiSound.mp3" id="cardYugi" class="sound" preload="auto"></audio>
+        <audio src="sounds/buttonSound.wav" id="buttonSound" class="sound" preload="auto"></audio>
+        <audio src="sounds/lostSound.wav" id="lostSound" class="sound" preload="auto"></audio>
+        <audio src="sounds/SuccesLevel.wav" id="SuccesLevel" class="sound" preload="auto"></audio>
+        <audio src="sounds/twoCardsError.wav" id="twoCardsError" class="sound" preload="auto"></audio>
+        <audio src="sounds/twoCardsWin.wav" id="twoCardsWin" class="sound" preload="auto"></audio>
+
+
+        <script src="global Vars.js"></script>
+        <script src="GiveCards.js"></script>
+        <script src="cambiaNivel.js"></script>
+        <script src="Discover&Compare.js"></script>
+        <script src="counter.js"></script>
+        <script src="succes&error.js"></script>
+        <script src="timer.js"></script>
+        <script src="finalResult.js"></script>
+        <script src="start.js"></script>
+        <script src="restart.js"></script>
+    </body>
+</html>
